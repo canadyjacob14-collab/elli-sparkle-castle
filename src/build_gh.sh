@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build Elli v4 into /workspace/elli-app (whole-sentence Aria clips at 16 kHz / 20 kbps mono)
-set -e; cd /workspace/elli-src/gh; VER=v4.2; CV=elli-v4-2
+set -e; cd /workspace/elli-src/gh; VER=v4.3; CV=elli-v4-3
 D=/workspace/elli-gh-site
 python3 - <<'PY'
 import json,os
@@ -38,9 +38,9 @@ html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-e
 <link rel="icon" href="{icon}"><link rel="apple-touch-icon" href="icon.png">
 <style>html,body{{margin:0;background:#ffe4f1;min-height:100%;-webkit-tap-highlight-color:transparent}}button{{touch-action:manipulation;font-family:inherit}}button:disabled{{cursor:default}}</style>
 </head><body><div id="root"></div><script>{js}</script>
-<script>(function(){{var VER='v4.2';
+<script>(function(){{var VER='v4.3';
 if('serviceWorker' in navigator&&location.protocol==='https:'){{navigator.serviceWorker.register('sw.js',{{updateViaCache:'none'}}).then(function(r){{r.update();}}).catch(function(){{}});
- var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){{if(had&&!sessionStorage.getItem('elli-rl42')){{sessionStorage.setItem('elli-rl42','1');location.reload();}}}});}}
+ var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){{if(had&&!sessionStorage.getItem('elli-rl43')){{sessionStorage.setItem('elli-rl43','1');location.reload();}}}});}}
 function chk(){{fetch('version.json?t='+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.json()}}).then(function(j){{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('elli-rlv')!==j.v){{sessionStorage.setItem('elli-rlv',j.v);if(navigator.serviceWorker){{navigator.serviceWorker.getRegistrations().then(function(rs){{rs.forEach(function(x){{x.update()}})}})}}location.reload();}}}}).catch(function(){{}})}}
 chk();document.addEventListener('visibilitychange',function(){{if(!document.hidden)chk()}});}})();</script>
 </body></html>'''

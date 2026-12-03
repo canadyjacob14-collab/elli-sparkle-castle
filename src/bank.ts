@@ -1,7 +1,7 @@
 // Elli v4 question bank: built at build time (deterministic), every spoken line becomes one whole-sentence Aria clip.
 export type St = { t: string; say: string; v?: any };
-export type Q = { id: string; sk: string; kind: "mc" | "num" | "spell" | "sign" | "build"; txt: string; say?: string; ch?: string[]; ans: string; steps: St[]; v?: any; pas?: string; op?: "+" | "-"; a?: number; b?: number; word?: string; trick?: boolean; ask?: string; n?: number; rows?: { g: (number | null)[]; exact?: boolean }[]; sol?: number[][]; err?: Record<string, string> };
-export type Skill = { id: string; subj: "math" | "read" | "spell" | "sign" | "rim"; lv: "core" | "chal"; name: string; icon: string; std: string };
+export type Q = { id: string; sk: string; kind: "mc" | "num" | "spell" | "sign" | "build" | "rainbow" | "cv"; txt: string; say?: string; ch?: string[]; ans: string; steps: St[]; v?: any; pas?: string; op?: "+" | "-"; a?: number; b?: number; word?: string; trick?: boolean; ask?: string; n?: number; rows?: { g: (number | null)[]; exact?: boolean }[]; sol?: number[][]; err?: Record<string, string> };
+export type Skill = { id: string; subj: "math" | "read" | "spell" | "sign" | "rim" | "sci" | "list"; lv: "core" | "chal"; name: string; icon: string; std: string };
 export type Passage = { id: string; title: string; text: string; read: boolean };
 // FULL = GitHub Pages build (no 25 MB cap): esbuild --define:__FULL__=true
 declare const __FULL__: boolean;

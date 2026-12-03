@@ -1,4 +1,4 @@
-const V='elli-v4-2';
+const V='elli-v4-3';
 const CORE=['./','index.html','manifest.json','icon.png','fredoka.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})));
  // GitHub build: no audio precache; each clip is cached the first time it plays
